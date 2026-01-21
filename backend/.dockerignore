@@ -1,0 +1,7 @@
+*.go
+!main.go
+.git
+.env
+*.log
+.DS_Store
+

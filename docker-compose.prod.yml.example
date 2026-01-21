@@ -1,0 +1,39 @@
+# 生产环境配置示例
+# 使用方法：复制此文件为 docker-compose.prod.yml，并修改 SERVER_IP 为你的服务器IP
+
+version: '3.8'
+
+services:
+  backend:
+    build:
+      context: ./backend
+      dockerfile: Dockerfile
+    container_name: docker-study-backend
+    ports:
+      - "8080:8080"
+    environment:
+      - PORT=8080
+    networks:
+      - app-network
+    restart: unless-stopped
+
+  frontend:
+    build:
+      context: ./frontend
+      dockerfile: Dockerfile
+      args:
+        # 修改为你的服务器IP或域名
+        - VITE_API_URL=http://YOUR_SERVER_IP:8080
+    container_name: docker-study-frontend
+    ports:
+      - "3000:3000"
+    depends_on:
+      - backend
+    networks:
+      - app-network
+    restart: unless-stopped
+
+networks:
+  app-network:
+    driver: bridge
+
